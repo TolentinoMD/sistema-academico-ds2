@@ -1,0 +1,102 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_sistema_academico",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Sistema Acadêmico DS II",
+      "scope": "collection",
+      "description": ""
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_sistema_academico",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000"
+      }
+    },
+    {
+      "_id": "fld_sistema",
+      "_type": "request_group",
+      "parentId": "wrk_sistema_academico",
+      "name": "01 - Sistema",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_alunos",
+      "_type": "request_group",
+      "parentId": "wrk_sistema_academico",
+      "name": "02 - Alunos",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_1",
+      "_type": "request",
+      "parentId": "fld_sistema",
+      "name": "Verificar servidor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/health",
+      "description": "Esperado: 200 OK",
+      "headers": [],
+      "body": {},
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_2",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Listar alunos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos",
+      "description": "Esperado: 200 OK",
+      "headers": [],
+      "body": {},
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_3",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Cadastrar aluno",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/alunos",
+      "description": "Esperado: 201 Created (envie apenas uma vez)",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+      },
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_4",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Cadastrar RA duplicado",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/alunos",
+      "description": "Esperado: 409 Conflict (execute depois do Cadastrar aluno)",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Outro Aluno\",\n  \"email\": \"outro.aluno@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+      },
+      "metaSortKey": 4
+    }
+  ]
+}
