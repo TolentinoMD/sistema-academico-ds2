@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input {
+    width: 250px;
+    padding: 5px;
+}
+
+button {
+    display: block;
+    margin-top: 15px;
+    padding: 6px 15px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 6px 10px;
+}
+
+th {
+    background-color: #ddd;
+}
+
+.sucesso {
+    color: green;
+}
+
+.erro {
+    color: red;
+}
