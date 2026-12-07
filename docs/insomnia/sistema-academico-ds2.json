@@ -62,30 +62,22 @@
       "_id": "req_3",
       "_type": "request",
       "parentId": "fld_alunos",
-      "name": "Cadastrar aluno",
-      "method": "POST",
-      "url": "{{ _.base_url }}/api/alunos",
-      "description": "Esperado: 201 Created (envie apenas uma vez)",
-      "headers": [
-        {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
-      },
+      "name": "Buscar aluno por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "description": "Esperado: 200 OK (troque o 1 pelo ID de um aluno que existe)",
+      "headers": [],
+      "body": {},
       "metaSortKey": 3
     },
     {
       "_id": "req_4",
       "_type": "request",
       "parentId": "fld_alunos",
-      "name": "Cadastrar RA duplicado",
+      "name": "Cadastrar aluno",
       "method": "POST",
       "url": "{{ _.base_url }}/api/alunos",
-      "description": "Esperado: 409 Conflict (execute depois do Cadastrar aluno)",
+      "description": "Esperado: 201 Created",
       "headers": [
         {
           "name": "Content-Type",
@@ -94,9 +86,73 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Outro Aluno\",\n  \"email\": \"outro.aluno@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"DSM\",\n  \"turma\": \"2º semestre\"\n}"
       },
       "metaSortKey": 4
+    },
+    {
+      "_id": "req_5",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Atualizar aluno",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "description": "Esperado: 200 OK (troque o 1 pelo ID do aluno)",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa Atualizado\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"DSM\",\n  \"turma\": \"2º semestre\"\n}"
+      },
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_6",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Excluir aluno",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "description": "Esperado: 200 OK (troque o 1 pelo ID do aluno)",
+      "headers": [],
+      "body": {},
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_7",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Cadastrar RA duplicado",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/alunos",
+      "description": "Teste de validação: rejeitar RA já cadastrado. Esperado: 409 Conflict",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Outro Aluno\",\n  \"email\": \"outro.aluno@email.com\",\n  \"curso\": \"DSM\",\n  \"turma\": \"2º semestre\"\n}"
+      },
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_8",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Buscar aluno inexistente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos/999999",
+      "description": "Teste de consulta: informar aluno não encontrado. Esperado: 404 Not Found",
+      "headers": [],
+      "body": {},
+      "metaSortKey": 8
     }
   ]
 }

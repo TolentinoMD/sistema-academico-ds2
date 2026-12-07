@@ -1,4 +1,4 @@
-# Sistema Acadêmico DS II
+# Sistema Acadêmico DS II — Versão 2.0
 
 Projeto da disciplina Desenvolvimento para Servidores II.
 
@@ -6,46 +6,71 @@ Projeto da disciplina Desenvolvimento para Servidores II.
 **RA:** 2650832423002
 **Turma:** 5° semestre
 
-## Como rodar o backend
+CRUD de alunos com frontend em HTML/JavaScript e backend em Node.js + Express + MySQL.
+
+## Arquitetura do backend
+
+Router → Controller → Service → Model (validação) + Repository (SQL) → MySQL
+
+## Como rodar
+
+### 1. Banco de dados
+
+Abra o MySQL Workbench e execute o arquivo `database/schema.sql`. Ele cria o banco `sistema_academico` e a tabela `alunos`.
+
+### 2. Backend
 
 ```
 cd backend
+copy .env.example .env
 npm install
 npm run dev
 ```
 
-O servidor roda em http://localhost:3000
+Antes de rodar, abra o `backend/.env` e coloque a senha do seu MySQL em `DB_PASSWORD`. O `.env` não vai para o GitHub.
 
-## Como rodar o frontend
+Se tudo estiver certo, o terminal mostra:
 
-Com o backend rodando, abrir o arquivo `frontend/index.html` com o Live Server no VS Code.
+```
+Conexão com o MySQL realizada com sucesso.
+Servidor disponível em http://localhost:3000
+```
+
+### 3. Frontend
+
+Com o backend rodando, abra `frontend/index.html` com o Live Server no VS Code.
 
 ## Endpoints
 
-- `GET /api/health` - verifica se o servidor está funcionando
-- `GET /api/alunos` - lista os alunos cadastrados
-- `POST /api/alunos` - cadastra um aluno
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| GET | /api/health | Verificar o servidor |
+| GET | /api/alunos | Listar os alunos |
+| GET | /api/alunos/:id | Consultar um aluno |
+| POST | /api/alunos | Cadastrar um aluno |
+| PUT | /api/alunos/:id | Atualizar um aluno |
+| DELETE | /api/alunos/:id | Excluir um aluno |
 
-Exemplo de JSON para cadastrar:
+Exemplo de JSON para cadastrar ou atualizar:
 
 ```json
 {
   "ra": "2026001",
   "nome": "Marcos Costa",
   "email": "marcos.costa@email.com",
-  "curso": "SI",
+  "curso": "DSM",
   "turma": "2º semestre"
 }
 ```
 
-Se cadastrar um RA que já existe, a API retorna 409 Conflict.
+Respostas de erro: 400 (dados inválidos), 404 (aluno não encontrado), 409 (RA já cadastrado).
 
-Os dados ficam em memória, então quando o servidor reinicia a lista fica vazia.
+Os dados ficam salvos no MySQL, então continuam lá depois que o servidor reinicia.
 
 ## Insomnia
 
-A coleção exportada do Insomnia está em `docs/insomnia`.
+A coleção exportada está em `docs/insomnia`.
 
 ## Evidências
 
-Os prints estão na pasta `docs/evidencias`.
+Os prints estão em `docs/evidencias`.

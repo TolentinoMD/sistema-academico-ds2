@@ -1,48 +1,79 @@
-// os alunos ficam guardados em memória (somem quando o servidor reinicia)
-const alunos = [];
-let proximoId = 1;
-
+/*
+ * O Model normaliza e valida os dados dos alunos.
+ * O armazenamento agora pertence ao Repository.
+ */
 const AlunoModel = {
-    listar() {
-        return alunos;
+    /*
+     * Normaliza um texto (tira espaços; null/undefined viram "").
+     */
+    normalizarTexto(valor) {
+        if (valor === null || valor === undefined) {
+            return "";
+        }
+
+        return String(valor).trim();
     },
 
-    cadastrar(dados) {
-        const ra = String(dados.ra || "").trim();
-        const nome = String(dados.nome || "").trim();
-        const email = String(dados.email || "").trim();
-        const curso = String(dados.curso || "").trim();
-        const turma = String(dados.turma || "").trim();
+    /*
+     * Valida o e-mail.
+     */
+    validarEmail(email) {
+        return email.includes("@") && email.includes(".");
+    },
 
-        if (!ra || !nome || !email || !curso || !turma) {
-            return { sucesso: false, status: 400, mensagem: "Todos os campos são obrigatórios." };
+    /*
+     * Converte e valida um ID. Devolve null se for inválido.
+     */
+    converterId(id) {
+        const idNumerico = Number(id);
+
+        if (!Number.isInteger(idNumerico) || idNumerico <= 0) {
+            return null;
         }
 
-        if (!email.includes("@") || !email.includes(".")) {
-            return { sucesso: false, status: 400, mensagem: "Informe um e-mail válido." };
-        }
+        return idNumerico;
+    },
 
-        // o RA não pode repetir
-        const raExiste = alunos.find(aluno => aluno.ra === ra);
-
-        if (raExiste) {
-            return { sucesso: false, status: 409, mensagem: "Já existe um aluno com esse RA." };
-        }
-
+    /*
+     * Normaliza e valida os dados de um aluno.
+     */
+    validarDados(dados) {
         const aluno = {
-            id: proximoId,
-            ra,
-            nome,
-            email,
-            curso,
-            turma,
-            ativo: true
+            ra: AlunoModel.normalizarTexto(dados?.ra),
+            nome: AlunoModel.normalizarTexto(dados?.nome),
+            email: AlunoModel.normalizarTexto(dados?.email).toLowerCase(),
+            curso: AlunoModel.normalizarTexto(dados?.curso),
+            turma: AlunoModel.normalizarTexto(dados?.turma)
         };
 
-        proximoId++;
-        alunos.push(aluno);
+        // Verifica os campos obrigatórios.
+        if (
+            aluno.ra === "" ||
+            aluno.nome === "" ||
+            aluno.email === "" ||
+            aluno.curso === "" ||
+            aluno.turma === ""
+        ) {
+            return {
+                sucesso: false,
+                status: 400,
+                mensagem: "Todos os campos são obrigatórios."
+            };
+        }
 
-        return { sucesso: true, aluno };
+        // Valida o e-mail.
+        if (!AlunoModel.validarEmail(aluno.email)) {
+            return {
+                sucesso: false,
+                status: 400,
+                mensagem: "Informe um e-mail válido."
+            };
+        }
+
+        return {
+            sucesso: true,
+            dados: aluno
+        };
     }
 };
 

@@ -1,28 +1,112 @@
-// faz as requisições para o backend usando fetch
+/*
+ * O Service concentra a comunicação do frontend com a API usando fetch().
+ */
 const AlunoService = {
+    // Endereço base dos endpoints de alunos.
     URL_API: "http://localhost:3000/api/alunos",
 
+    /*
+     * Processa a resposta recebida da API.
+     */
+    async processarResposta(resposta) {
+        let resultado;
+
+        try {
+            // Converte a resposta JSON em objeto JavaScript.
+            resultado = await resposta.json();
+        } catch (erro) {
+            throw new Error("O servidor retornou uma resposta inválida.");
+        }
+
+        // resposta.ok é false em respostas como 400, 404, 409 e 500.
+        if (!resposta.ok) {
+            throw new Error(resultado.mensagem || "Não foi possível concluir a operação.");
+        }
+
+        return resultado;
+    },
+
+    /*
+     * Executa uma requisição. caminho é o que vem depois da URL (ex.: "/1").
+     */
+    async requisitar(caminho = "", opcoes = {}) {
+        let resposta;
+
+        try {
+            resposta = await fetch(`${AlunoService.URL_API}${caminho}`, opcoes);
+        } catch (erro) {
+            throw new Error("Não foi possível conectar ao servidor.");
+        }
+
+        return AlunoService.processarResposta(resposta);
+    },
+
+    /*
+     * GET /api/alunos
+     */
     async listar() {
-        const resposta = await fetch(AlunoService.URL_API);
-        const resultado = await resposta.json();
+        const resultado = await AlunoService.requisitar("", {
+            method: "GET",
+            headers: { "Accept": "application/json" }
+        });
 
         return resultado.dados;
     },
 
-    async cadastrar(aluno) {
-        const resposta = await fetch(AlunoService.URL_API, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(aluno)
+    /*
+     * GET /api/alunos/:id
+     */
+    async buscarPorId(id) {
+        // encodeURIComponent() prepara o valor para ser usado na URL.
+        const idSeguro = encodeURIComponent(id);
+
+        const resultado = await AlunoService.requisitar(`/${idSeguro}`, {
+            method: "GET",
+            headers: { "Accept": "application/json" }
         });
 
-        const resultado = await resposta.json();
+        return resultado.dados;
+    },
 
-        // se der erro (400 ou 409) manda a mensagem da API pro controller
-        if (!resposta.ok) {
-            throw new Error(resultado.mensagem);
-        }
+    /*
+     * POST /api/alunos
+     */
+    async cadastrar(aluno) {
+        return AlunoService.requisitar("", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(aluno)
+        });
+    },
 
-        return resultado;
+    /*
+     * PUT /api/alunos/:id
+     */
+    async atualizar(id, aluno) {
+        const idSeguro = encodeURIComponent(id);
+
+        return AlunoService.requisitar(`/${idSeguro}`, {
+            method: "PUT",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(aluno)
+        });
+    },
+
+    /*
+     * DELETE /api/alunos/:id
+     */
+    async remover(id) {
+        const idSeguro = encodeURIComponent(id);
+
+        return AlunoService.requisitar(`/${idSeguro}`, {
+            method: "DELETE",
+            headers: { "Accept": "application/json" }
+        });
     }
 };

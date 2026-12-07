@@ -14,9 +14,12 @@ input {
 }
 
 button {
-    display: block;
-    margin-top: 15px;
     padding: 6px 15px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    cursor: pointer;
 }
 
 table {
@@ -33,10 +36,67 @@ th {
     background-color: #ddd;
 }
 
-.sucesso {
+pre {
+    background-color: #f4f4f4;
+    padding: 10px;
+    max-width: 700px;
+    overflow-x: auto;
+}
+
+/* Mensagens */
+.mensagem {
+    font-weight: bold;
+}
+
+.mensagem.sucesso {
     color: green;
 }
 
-.erro {
+.mensagem.erro {
     color: red;
+}
+
+.mensagem.informacao {
+    color: #555;
+}
+
+/* Organiza os botões do formulário. */
+.acoes-formulario {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* Botão secundário (Cancelar edição). */
+.botao-secundario {
+    background-color: #64748b;
+}
+
+/* Botões da tabela. */
+.acoes-tabela {
+    white-space: nowrap;
+}
+
+.acoes-tabela button {
+    padding: 6px 12px;
+    margin-right: 6px;
+}
+
+.botao-editar {
+    background-color: #2563eb;
+}
+
+.botao-excluir {
+    background-color: #dc2626;
+}
+
+.acoes-tabela button:hover {
+    opacity: 0.85;
+}
+
+/* Botão desabilitado. */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }

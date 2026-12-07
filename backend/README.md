@@ -1,5 +1,7 @@
 # Backend
 
-API feita com Node.js e Express.
+API feita com Node.js, Express e MySQL.
 
-Para rodar: `npm install` e depois `npm run dev`.
+1. Copie `.env.example` para `.env` e coloque a senha do seu MySQL em `DB_PASSWORD`.
+2. `npm install`
+3. `npm run dev`
